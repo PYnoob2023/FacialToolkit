@@ -1,29 +1,43 @@
-# FacialToolkit
+# FacialToolkit · 面部分析与人脸工具箱
 
-【颜值工具箱】
-这是一个使用Python和Tkinter构建的颜值工具箱GUI应用程序。该工具箱包含面部分析、颜值打分和人脸对比功能。以下是主要组件和功能的介绍：
+基于 Python、Tkinter（ttkbootstrap）及多种计算机视觉库构建的桌面小工具集合，整合了面部分析、五官比例娱乐评分和双人脸相似度对比三个独立模块。
 
-1. **欢迎标签**
-   - 显示欢迎信息，字体使用微软雅黑，字号为16。
+A desktop facial analysis toolkit built with Python and Tkinter (`ttkbootstrap`), bundling three standalone GUI modules: facial attribute analysis, landmark-based geometric scoring, and face similarity comparison.
 
-2. **按钮组件**
-   - 面部分析按钮：点击后打开"面部分析.py"脚本。
-   - 颜值打分按钮：点击后打开"颜值打分.py"脚本。
-   - 人脸对比按钮：点击后打开"相似度对比.py"脚本。
-   - 退出按钮：点击后退出应用程序。
+---
 
-3. **图标图片**
-   - 使用PIL库读取的图标图片，分别用于面部分析、颜值打分、人脸对比和退出按钮。
+## 模块说明 / Modules
 
-4. **运行状态检查**
-   - 使用psutil库检查脚本是否正在运行，以避免重复打开同一脚本。
+| 脚本 / Script | 核心依赖 / Core Library | 功能说明 / Description |
+|---|---|---|
+| `图形化.py` | `ttkbootstrap`, `psutil` | 主启动面板，用于启动以下三个子模块 / Launcher GUI |
+| `面部分析.py` | `deepface`, `opencv-python` | 基于 DeepFace 识别年龄、性别、情绪、人种，附带 BMI 计算 / Facial attribute analysis + BMI calculator |
+| `颜值打分.py` | `dlib`, `opencv-python` | 基于 dlib 68 点人脸关键点计算五官几何比例（娱乐实验向）/ Landmark geometric scoring demo |
+| `相似度对比.py` | `face_recognition`, `opencv-python` | 对比两张照片的人脸特征向量距离并给出相似度分数 / Two-image face similarity score |
 
-5. **脚本打开功能**
-   - 使用subprocess库以Python子进程的形式打开指定脚本。
+---
 
-6. **Tkinter图像转换**
-   - 使用ImageTk库将PIL图像转换为Tkinter图像，以在Tkinter应用程序中显示图标。
+## 安装与运行 / Quick Start
 
-使用该工具箱，用户可以方便地进行面部分析、颜值打分和人脸对比，提供了友好的GUI界面，使操作简单直观。
+```bash
+git clone https://github.com/PYnoob2023/FacialToolkit.git
+cd FacialToolkit
+pip install -r requirements.txt
+```
 
-注意：运行 颜值打分.py  需要shape_predictor_68_face_landmarks.dat，可以从https://blog.csdn.net/monster663/article/details/118341515下载。
+> **前置模型文件 / Required Model (`颜值打分.py`)**：
+> 运行 `颜值打分.py` 需要将 dlib 官方 68 点人脸特征点模型 `shape_predictor_68_face_landmarks.dat` 放置在仓库根目录（可从 dlib 官方模型库下载 `shape_predictor_68_face_landmarks.dat.bz2` 并解压）。
+>
+> **安装提示**：`dlib` 与 `face_recognition` 在 Windows 上通常需要 CMake / C++ 编译环境或对应 Python 版本的预编译 wheel。
+
+启动主界面 / Launch GUI:
+
+```bash
+python 图形化.py
+```
+
+也可直接单独运行任意子脚本（例如 `python 面部分析.py`）。
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 import psutil
 import tkinter
 from tkinter import ttk, Tk, Button, Label, messagebox
@@ -54,7 +55,7 @@ class MainApp:
     def open_file(self, filename):
         file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)
         if os.path.exists(file_path):
-            subprocess.Popen(["python", file_path])
+            subprocess.Popen([sys.executable, file_path])
         else:
             print(f"Error: File '{filename}' not found.")
 

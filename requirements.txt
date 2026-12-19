@@ -1,0 +1,8 @@
+opencv-python
+numpy
+Pillow
+psutil
+ttkbootstrap
+deepface
+dlib
+face_recognition
